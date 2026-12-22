@@ -1,14 +1,16 @@
-![言脉 YANMAI · AI 辅助定性研究工作台，右侧是「核实过程」编码树](media/yanmai.png)
+![言脉 YANMAI · AI 辅助定性研究工作台，引号中延伸出交织的编码分支](media/yanmai.png)
 
 [**打开在线演示 ↗**](https://songzeyu23.github.io/yanmai/)　 ·　 [观看 2 分 30 秒视频](https://github.com/songzeyu23/yanmai/releases/download/v1.0.0/yanmai-demo.mp4)　 ·　 [下载源代码](https://github.com/songzeyu23/yanmai/archive/refs/tags/v1.0.0.zip)　 ·　 [查看 Excel 样例](media/example.xlsx)
 
-**言脉**帮助研究者整理访谈材料。你可以比较 AI 生成的三棵编码树，选定一套分析框架，再逐条核对原话与编码建议，导出经过复核的层级编码本。
-
-*YANMAI is a qualitative research workspace for comparing coding frameworks, reviewing AI suggestions against interview transcripts, and exporting a codebook.*
+**言脉用 AI 帮用户研究者从多份访谈中提炼主题，让每一条编码都能追溯到受访者的原话。** 研究者选定分析框架后，AI 找出相关片段并建议归类，研究者逐条复核后即可导出编码本。
 
 ## 为什么做言脉
 
-整理访谈时，研究者经常在文稿、分类表和统计表之间来回切换。一段话到底该归到哪里？换一种分类，会不会漏掉原来的线索？言脉把候选框架、原文和复核判断放在同一个工作台里，方便随时回看证据。
+**受访者说「我没点进去」，这算一次「查看原文」吗？**
+
+在一次模拟访谈测试中，AI 把这句话归到了「查看原文」下，因为它是个反例。如果想了解用户如何核实 AI 搜索结果，这句话值得保留。可要统计有多少人点开过原文，直接按标签计数就可能多算一人。
+
+逐段查找原话很耗时，判断一句话能证明什么又离不开研究问题。言脉让研究者在同一屏对照原文、分类路径和 AI 的理由，只有确认接受的标注才进入统计。
 
 ## 产品演示
 
@@ -91,6 +93,8 @@ pnpm test:demo
 - **本地完整版**将项目保存在当前浏览器。实时生成会将研究信息、选定材料及调整要求发送给 DeepSeek，正式编码会逐篇发送全文、研究问题与编码路径。请先脱敏，只提交获准处理的材料。
 - **本地缓存**位于 `.cache/deepseek/`。删除浏览器中的项目不会同时删除磁盘缓存。请勿分享缓存或密钥文件。
 - 当前版本面向短篇中文访谈。模型可能漏掉上下文或过度推断，建议逐条核实，导出统计仅反映已接受的编码。
+
+*YANMAI helps researchers compare AI-generated coding frameworks, check each suggested code against the interview transcript, and export a reviewed codebook.*
 
 ## 作者与许可
 
