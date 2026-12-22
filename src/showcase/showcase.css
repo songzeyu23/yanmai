@@ -1,0 +1,274 @@
+body:has(.showcase) {
+  overflow: auto;
+}
+.showcase {
+  min-width: 1000px;
+  font-family: var(--serif);
+  color: var(--deep);
+}
+.showcase .app {
+  height: calc(100dvh - 54px);
+  min-height: 650px;
+}
+.mast,
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mast {
+  height: 54px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.mast button {
+  font: inherit;
+}
+.wordmark {
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--deep);
+  font-weight: 600;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+  margin-right: 4px;
+}
+.wordmark span:last-child {
+  font: 14px Georgia;
+  letter-spacing: 3px;
+}
+.wordmark .bookplate {
+  height: 24px;
+  width: 24px;
+}
+.demo-sidebar {
+  width: clamp(284px, 23vw, 364px);
+  padding: 26px 24px 16px;
+  flex: none;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.demo-sidebar h2 {
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.demo-sidebar h4 {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 24px 0 8px;
+  font-weight: 400;
+}
+.demo-sidebar p {
+  line-height: 1.9;
+  font-size: 14px;
+  margin: 0;
+}
+.demo-sidebar button {
+  flex: none;
+  justify-content: start;
+  margin: 0 -10px;
+  padding: 0 10px;
+  min-height: 36px;
+  font: inherit;
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+}
+.demo-sidebar button:hover {
+  background: #eef2f5;
+}
+.demo-sidebar button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--blue);
+}
+.demo-sidebar button em {
+  font: italic 16px Georgia;
+  margin-right: 6px;
+}
+.demo-sidebar button svg {
+  width: 15px;
+}
+.footnote {
+  margin-top: auto;
+  padding-top: 24px;
+  line-height: 1.9;
+  font-size: 12px;
+  color: var(--muted);
+}
+.showcase .compare .primary,
+.showcase .compare .primary:hover {
+  background: var(--deep);
+  color: white;
+}
+.showcase .compare .matrix {
+  font-size: 13px;
+}
+.showcase .compare .matrix span {
+  white-space: normal;
+}
+.showcase .compare .columns section {
+  padding-bottom: 16px;
+}
+.showcase .single footer small {
+  margin-right: 12px;
+}
+@media (max-width: 999px) {
+  .showcase,
+  .showcase .app {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+  }
+  .showcase .app {
+    display: block;
+    min-height: 0;
+  }
+  .showcase .mast {
+    height: 48px;
+    gap: 6px;
+    position: static;
+    width: 100%;
+  }
+  .showcase .mast .push {
+    font-size: 11px;
+  }
+  .showcase .mast button {
+    padding: 2px;
+  }
+  .showcase .demo-sidebar {
+    width: 100%;
+    padding: 14px 18px 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 0;
+    gap: 2px 4px;
+  }
+  .showcase .demo-sidebar h2,
+  .showcase .demo-sidebar p,
+  .showcase .demo-sidebar h4,
+  .showcase .demo-sidebar .footnote,
+  .showcase .demo-sidebar button[aria-pressed] {
+    grid-column: span 3;
+  }
+  .showcase .demo-sidebar h2 {
+    font-size: 16px;
+  }
+  .showcase .demo-sidebar h4 {
+    margin: 4px 0 0;
+    font-size: 12px;
+  }
+  .showcase .demo-sidebar p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .showcase .demo-sidebar button {
+    margin: 0;
+    padding: 0 5px;
+    min-height: 31px;
+    font-size: 13px;
+  }
+  .showcase .footnote {
+    padding-top: 4px;
+    font-size: 11px;
+  }
+  .showcase .footnote br {
+    display: none;
+  }
+  .showcase .single {
+    height: 600px;
+    min-width: 0;
+  }
+  .showcase .single header {
+    padding: 15px;
+  }
+  .showcase .single .tree-heading {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .showcase .single .tree-heading h1 {
+    font-size: 16px;
+  }
+  .showcase .single .tree-heading button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .showcase .single .summary {
+    display: block;
+  }
+  .showcase .single .summary > div + div {
+    display: none;
+  }
+  .showcase .single .summary > div:first-child dd {
+    font-size: 14px;
+  }
+  .showcase .single footer {
+    padding: 8px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .showcase .single .canvas-tools {
+    width: 100%;
+  }
+  .showcase .single footer small {
+    margin: 0;
+  }
+  .showcase .compare {
+    min-width: 0;
+    overflow: auto;
+    height: 760px;
+  }
+  .showcase .compare header {
+    padding: 12px 8px;
+    position: sticky;
+    left: 0;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .showcase .compare h1 {
+    font-size: 16px;
+  }
+  .showcase .compare .columns,
+  .showcase .compare .matrix {
+    min-width: 1080px;
+  }
+  .showcase .review {
+    display: block;
+    min-width: 0;
+  }
+  .showcase .review .reading {
+    height: 50vh;
+    min-height: 380px;
+  }
+  .showcase .review .reading header {
+    padding: 4px 12px;
+    min-height: 48px;
+  }
+  .showcase .review .queue {
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    height: 750px;
+  }
+  .showcase .review [role='separator'] {
+    display: none;
+  }
+  .showcase .review .locator.expanded .canvas {
+    height: 136px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media(max-width:600px){.showcase .wordmark{flex:none;white-space:nowrap;gap:6px;font-size:16px;margin:0;padding-right:8px}.showcase .wordmark span:last-child{display:none}.showcase .mast button{flex:none;white-space:nowrap}.showcase .mast .push{line-height:1.4}.showcase .wordmark .bookplate{width:20px;height:20px}}

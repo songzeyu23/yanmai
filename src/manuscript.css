@@ -1,0 +1,411 @@
+/* 研读与操作各有一套字阶。宋体中文搭配西文衬线，数字及界面用等宽表格数字。 */
+:root {
+  --ink: #232d33;
+  --body: #38454e;
+  --side: #f8f9f8;
+  --line: #e2e6e6;
+  --muted: #657078;
+  --edge: #b6c5cf;
+  --blue: #29658e;
+  --accent: #80aed0;
+  --hover: #edf1f3;
+  --selected: #e6f1fa;
+  --serif: Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, SimSun, serif;
+  --sans:
+    'Segoe UI', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei UI',
+    sans-serif;
+  --panel-pad: clamp(30px, 3.45vw, 70px);
+  font-family: var(--sans);
+  font-kerning: normal;
+  line-break: strict;
+  text-autospace: normal;
+}
+::selection {
+  background: #cce6fa;
+  color: #1e3d55;
+}
+:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #5692bc;
+}
+input,
+textarea {
+  caret-color: var(--blue);
+}
+button {
+  border-radius: 6px;
+}
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+button.primary:hover:not(:disabled) {
+  background: #334955;
+  border-color: #334955;
+}
+:is(nav, .pan, .summary) {
+  scrollbar-color: #cfd8dd transparent;
+}
+.side {
+  --gap: 24px;
+  border-color: var(--line);
+  width: clamp(306px, 24vw, 395px);
+}
+.side header {
+  padding: 29px var(--gap) 21px;
+}
+.side .project-heading {
+  gap: 2px;
+}
+.bookplate {
+  width: 27px;
+  height: 27px;
+  flex: none;
+  margin-right: 8px;
+  color: #31566f;
+}
+.side header h2 {
+  font: 620 17px/1.55 var(--serif);
+  letter-spacing: 0.012em;
+}
+.project-heading .icon {
+  width: 26px;
+}
+.project-heading .icon svg {
+  width: 15px;
+}
+.side .field {
+  margin-top: 19px;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+.side .field .badge {
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 20px;
+}
+.side .research {
+  margin-top: 10px;
+}
+.side .research > span {
+  margin-bottom: 5px;
+}
+.side .question {
+  font: 480 14px/1.82 var(--serif);
+  max-height: 102px;
+  letter-spacing: 0.03em;
+  color: #323e46;
+  text-wrap: pretty;
+}
+.side nav {
+  padding-inline: calc(var(--gap) - 9px);
+}
+.side button.project {
+  padding: 13px 9px;
+  margin-bottom: 0;
+  background: none;
+  border-radius: 0;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+  gap: 10px;
+}
+.side button.project:not(.active) {
+  color: var(--muted);
+  border-top: none;
+}
+.side button.project:hover {
+  background: var(--hover);
+}
+.side .sections {
+  padding: 19px 0 12px;
+}
+.side .sections > .between {
+  padding-inline: 9px 10px;
+}
+.sections h4,
+.side .material {
+  font-size: 13px;
+  font-weight: 520;
+  letter-spacing: 0.045em;
+}
+.sections > .between small,
+.saved-title small,
+.material small {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.025em;
+}
+.side .candidates {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 10px 0 13px;
+}
+.side .candidates :is(button, .placeholder) {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 7px 10px;
+  min-height: 42px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+}
+.side .candidates .placeholder {
+  color: var(--muted);
+  font:
+    italic 16px Georgia,
+    serif;
+  border: 1px dashed #d8dfe2;
+}
+.side .candidates .between {
+  flex: none;
+  width: 22px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.side .candidates .between small:first-child {
+  font:
+    italic 16px/23px Georgia,
+    serif;
+  color: #65747f;
+}
+.side .candidates .between:has(:is(.tick, small + small)) {
+  flex-direction: column;
+  gap: 2px;
+}
+.side .candidates .between:has(.tick) small:first-child {
+  display: none;
+}
+.side .candidates .between small + small {
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--blue);
+  line-height: 14px;
+}
+.side .candidates button b {
+  flex: 0 1 auto;
+  min-height: 0;
+  line-height: 22px;
+  font-size: 14px;
+  font-weight: 415;
+  color: inherit;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
+}
+.side .candidates .leader {
+  flex: 1;
+  min-width: 6px;
+  border-top: 1px dotted #c3cdd3;
+  margin-top: 5px;
+}
+.side .candidates button > small {
+  flex: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.side .candidates button:hover {
+  background: #eff2f2;
+}
+.side .candidates button:is(.chosen, .selected) {
+  background: var(--selected);
+  color: #215578;
+}
+.side .candidates :is(.chosen, .selected) b {
+  font-weight: 530;
+}
+.side .candidates .selected::before {
+  display: none;
+}
+.side .candidates .selected .between small,
+.side .candidates .selected > small {
+  color: var(--blue);
+}
+.side .generate {
+  width: calc(100% - 18px);
+  margin: 0 9px 24px;
+  color: #334f62;
+  background: #ffffff90;
+  border: 1px solid #d6dfe5;
+  box-shadow: none;
+  border-radius: 6px;
+  letter-spacing: 0.035em;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 450;
+}
+.side .generate:hover,
+.side footer button:hover {
+  color: var(--blue);
+  background: white;
+  border-color: #a9c8db;
+}
+.side .generate svg {
+  stroke: #507e9c;
+}
+.side .saved-title,
+.side .material {
+  gap: 9px;
+  margin-left: 9px;
+  margin-bottom: 7px;
+}
+.side .sections .no-saved,
+.side .import {
+  margin-left: 34px;
+}
+.side .material {
+  margin-top: 21px;
+}
+.side .doc {
+  padding-left: 34px;
+}
+.side .doc .plain {
+  font-size: 13px;
+  gap: 9px;
+  padding: 5px 0;
+}
+.side .doc .plain svg,
+.side .import svg {
+  width: 14px;
+}
+.side .import {
+  font-size: 13px;
+}
+.side footer {
+  padding: 13px var(--gap) 17px;
+}
+.side footer button {
+  border-radius: 6px;
+  height: 36px;
+  font-size: 13px;
+  letter-spacing: 0.035em;
+}
+.side footer small {
+  font-size: 12px;
+}
+
+/* 题名、题解、页边批注 */
+.single header,
+.compare header {
+  padding: 32px var(--panel-pad) 24px;
+  border: 0;
+}
+.tree-heading {
+  gap: 10px;
+  align-items: center;
+}
+.heading-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 17px;
+}
+.heading-copy > .row {
+  max-width: 100%;
+  gap: 6px;
+}
+.tree-heading h1,
+.compare h1 {
+  font: 610 32px/1.45 var(--serif);
+  letter-spacing: 0.03em;
+}
+.heading-copy .meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.heading-copy .meta i {
+  height: 11px;
+  margin-inline: 2px;
+  background: #d9dfe2;
+}
+.heading-copy .tag {
+  border: none;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  gap: 5px;
+}
+.heading-copy em {
+  font:
+    italic 16px/1 Georgia,
+    serif;
+  margin-bottom: 2px;
+}
+.tree-heading > button,
+.compare header button {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  gap: 8px;
+  padding: 6px 13px;
+  line-height: 22px;
+  background: transparent;
+  border-color: #dce1e3;
+  box-shadow: none;
+}
+.tree-heading > button:first-of-type {
+  border-color: transparent;
+}
+.tree-heading > button:hover:not(:disabled),
+.compare header button:hover:not(:disabled) {
+  background: var(--hover);
+}
+.single dl.summary {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: auto auto;
+  row-gap: 7px;
+  column-gap: 30px;
+  margin: 24px 0 0;
+  max-height: 17vh;
+  overflow: auto;
+  scrollbar-gutter: auto;
+}
+.single .summary > div {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  gap: 21px;
+  min-width: 0;
+}
+.single .summary dt {
+  width: max-content;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.075em;
+  line-height: 21px;
+  flex: none;
+}
+.single .summary dd {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.single .summary > div:first-child {
+  grid-row: span 2;
+  display: grid;
+  align-content: center;
+  grid-template-columns: 30px 1fr;
+  gap: 3px 13px;
+}
+.single .summary > div:first-child .quote {
+  width: 30px;
+  color: #99bbd3;
+  grid-row: span 2;
+  align-self: start;
+  margin-top: 4px;
+}
+.single .summary > div:first-child dd {
+  font: 500 19px/1.7 var(--serif);
+  color: #2d3840;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+}
+.single .summary > div:first-child dt {
+  color: #4c718c;
+}

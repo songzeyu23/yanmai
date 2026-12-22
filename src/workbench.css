@@ -1,0 +1,241 @@
+/* Shared workbench controls and comparison panes */
+:root {
+  --ink: #23272d;
+  --body: #424850;
+  --muted: #6b737c;
+  --line: #e7e9ec;
+  --side: #f8f9fa;
+  --soft: #f0f2f4;
+  --fine: #e4e7ea;
+  --sky: #5b9acf;
+  --accent: #89bde5;
+  --edge: #b8c2cb;
+  --panel-pad: clamp(18px, 2.35vw, 40px);
+  --paper-shadow: 0 1px 2px #20304207, 0 3px 10px #24384d04;
+  font-family: Inter, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  text-rendering: optimizeLegibility;
+}
+button {
+  border-color: var(--fine);
+  border-radius: 9px;
+}
+button.primary {
+  background: #21262c;
+  border-color: #21262c;
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 2px 4px #121d2912;
+}
+button.icon {
+  color: #707983;
+}
+.side {
+  --gap: 20px;
+  background: var(--side);
+  border-right-color: #eceef1;
+}
+.side header {
+  padding: 22px var(--gap) 21px;
+  border-bottom: 0;
+}
+.side .project-heading {
+  gap: 2px;
+}
+
+.side header h2 {
+  font-size: 16px;
+  font-weight: 560;
+  line-height: 26px;
+}
+.project-heading .icon {
+  width: 28px;
+}
+.side .field {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 20px;
+  align-items: center;
+  margin-top: 16px;
+  gap: 12px;
+}
+.side .badge {
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  gap: 5px;
+  color: var(--body);
+}
+.side .badge:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.side .research {
+  display: block;
+  margin-top: 8px;
+}
+.research > span {
+  display: block;
+  margin-bottom: 3px;
+}
+.side .question {
+  text-wrap: pretty;
+  padding: 0;
+  font-size: 13px;
+  line-height: 22px;
+  max-height: 88px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  width: 100%;
+  color: #3c434a;
+}
+.side .question:hover:not(:disabled) {
+  background: white;
+  box-shadow: 0 0 0 5px white;
+}
+.side nav {
+  padding: 0 12px 10px;
+  scroll-padding: 6px;
+}
+.side button.project {
+  padding: 9px 11px;
+  gap: 9px;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.project.active {
+  background: #eceff2;
+}
+.project svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  width: 14px;
+}
+.side .sections {
+  padding: 13px 6px 10px;
+}
+.sections h4,
+.side .material {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body);
+}
+.side .sections > .between {
+  padding-inline: 2px;
+}
+.candidates .tick {
+  width: 14px;
+  height: 14px;
+}
+.side .generate {
+  height: 37px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 1px 0 22px;
+  box-shadow: var(--paper-shadow);
+}
+.side .generate svg {
+  stroke: #4a8abf;
+}
+.saved-title,
+.side .material {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.saved-title svg,
+.material svg,
+.doc svg,
+.import svg {
+  color: #78848e;
+}
+.saved-title small,
+.material small {
+  margin-left: 1px;
+}
+.side .sections .no-saved {
+  margin: 6px 0 4px 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.side .material {
+  margin: 19px 0 6px;
+}
+.side .doc {
+  border-left: none;
+  margin-left: 0;
+  padding-left: 23px;
+}
+.side .doc .plain {
+  padding: 5px 0;
+  line-height: 21px;
+}
+.side .import {
+  margin: 5px 0 4px 23px;
+  line-height: 21px;
+  color: var(--muted);
+}
+.side .import:hover,
+.side .doc .plain:hover {
+  color: var(--blue);
+}
+.side footer {
+  border: 0;
+  padding: 12px var(--gap) 15px;
+  gap: 10px;
+}
+.side footer button {
+  background: transparent;
+  color: var(--body);
+  border-color: #e1e5e9;
+}
+.side footer .dot {
+  width: 5px;
+  height: 5px;
+  vertical-align: middle;
+  margin-bottom: 1px;
+}
+.saved.active {
+  background: white;
+}
+.saved {
+  padding: 7px 8px;
+}
+.side footer small {
+  font-size: 11px;
+  letter-spacing: 0.15px;
+}
+.compare header {
+  padding-bottom: 20px;
+}
+.columns section,
+.matrix > div > div {
+  border-color: var(--line);
+}
+.columns section > .row:first-child {
+  padding-left: 4px;
+}
+.columns section > small {
+  padding-left: 4px;
+}
+.columns section:last-child,
+.matrix > div > div:last-child {
+  border-right: 0;
+}
+.compact .node {
+  box-shadow: var(--paper-shadow);
+  font-weight: 400;
+}
+.compact .rootnode {
+  font-weight: 550;
+}
+.compact .leaf-node {
+  color: #505962;
+}
+.matrix b {
+  font-weight: 450;
+}
